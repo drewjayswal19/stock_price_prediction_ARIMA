@@ -1,0 +1,130 @@
+<!-- working properly...final till -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIMA Model Predictions</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <script>
+        // JavaScript function to display a pop-up message if there's an error
+        window.onload = function() {
+            {% if error_message %}
+                alert("{{ error_message }}");
+            {% endif %}
+        };
+    </script>
+    <div class="container">
+        <h2 class="title">ARIMA Model Predictions vs Actual Values</h2>
+        <div class="content">
+            <div class="left-column">
+                <form method="post" action="/" class="predict-form">
+                    <label for="ticker">Enter Stock Ticker (Only 'yfinance' Tickers):</label>
+                    <input type="text" id="ticker" name="ticker" required value="{{ request.form.ticker if request.form.ticker else '' }}">
+                    <input type="submit" value="Predict">
+                </form>
+                <p>Data range: <strong>{{ starting_date }}</strong> to <strong>{{ ending_date }}</strong></p>
+                <div class="scrollable-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Actual Closing Price</th>
+                                <th>Predicted Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for date, actual, predicted in data %}
+                            <tr>
+                                <td>{{ date }}</td>
+                                <td>{{ actual }}</td>
+                                <td>{{ predicted }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="metrics">
+                    <p>MSE: {{ mse }}</p>
+                    <p>RMSE: {{ rmse }}</p>
+                    <p>Predicted next day's price: {{ next_day_forecast }}</p>
+                </div>
+            </div>
+            <div class="right-column">
+                <p>This plot shows the predictions from the ARIMA model compared to the actual stock prices for {{ ticker_symbol }}.</p>
+                <img src="{{ plot_filename }}" alt="ARIMA Model Predictions for {{ ticker_symbol }}" class="first-plot">
+                <p>---------------------------------------------------------------------------------------------------------------------------------</p>
+                <img src="{{ last_5_days_plot_filename }}" alt="Last 5 Days Predictions for {{ ticker_symbol }}" class="second-plot">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIMA Model Predictions</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <script>
+        // JavaScript function to display a pop-up message if there's an error
+        window.onload = function() {
+            {% if error_message %}
+                alert("{{ error_message }}");
+            {% endif %}
+        };
+    </script>
+    <div class="container">
+        <h2 class="title">ARIMA Model Predictions vs Actual Values</h2>
+        <div class="content">
+            <div class="left-column">
+                <form method="post" action="/" class="predict-form">
+                    <label for="ticker">Enter Stock Ticker (Only 'yfinance' Tickers):</label>
+                    <input type="text" id="ticker" name="ticker" required value="{{ request.form.ticker if request.form.ticker else '' }}">
+                    <input type="submit" value="Predict">
+                </form>
+                <div class="scrollable-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Actual Closing Price</th>
+                                <th>Predicted Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for date, actual, predicted in data %}
+                            <tr>
+                                <td>{{ date }}</td>
+                                <td>{{ actual }}</td>
+                                <td>{{ predicted }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="metrics">
+                    <p>MSE: {{ mse }}</p>
+                    <p>RMSE: {{ rmse }}</p>
+                    <p>Predicted next day's price (ARIMA): {{ next_day_forecast_arima }}</p>
+                    <p>Predicted next day's price (Random Forest): {{ next_day_forecast_rf }}</p>
+                </div>
+            </div>
+            <div class="right-column">
+                <p>This plot shows the predictions from the ARIMA model compared to the actual stock prices for {{ ticker_symbol }}.</p>
+                <img src="{{ plot_filename }}" alt="ARIMA Model Predictions for {{ ticker_symbol }}" class="first-plot">
+                <p>---------------------------------------------------------------------------------------------------------------------------------</p>
+                <img src="{{ last_5_days_plot_filename }}" alt="Last 7 Days Predictions for {{ ticker_symbol }}" class="second-plot">
+            </div>
+        </div>
+    </div>
+</body>
+</html> -->

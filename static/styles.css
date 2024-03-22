@@ -1,0 +1,116 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #000000; /* Optional: just to give a nice background color */
+    color: white; /* Set text color to white */
+}
+
+.title {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.predict-form {
+    margin-bottom: 20px; /* Add space after the form */
+}
+
+.metrics {
+    text-align: center;
+    padding-top: 20px; /* Add space between the graph and the metrics */
+    background-color: #2e2d2d; /* Light background for the metrics area */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 25px; /* Space from the image */
+    padding: 10px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    background: #000000; /* Optional: sets the background of the container to white */
+    padding: 20px; /* Optional: adds some padding inside the container */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: adds a subtle shadow around the container */
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.table-container {
+    width: 45%;
+    text-align: left;
+    margin-right: 10px;
+}
+
+.plot-container {
+    width: 45%;
+    text-align: left;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.scrollable-table {
+    overflow-y: auto; /* Enables vertical scrolling */
+    height: 600px; /* Set a fixed height */
+    display: block; /* Ensures that the table is a block-level element */
+}
+
+table {
+    border-collapse: collapse; /* Ensures that the table borders are collapsed into a single border */
+    width: 100%; /* Table width is 100% of its container */
+}
+
+th, td {
+    border: 1px solid #000000; /* Adds a border to each cell */
+    text-align: left; /* Aligns text to the left */
+    padding: 8px; /* Adds padding inside each cell */
+    width: 40%;
+    color: white; /* Set text color to white */
+}
+
+thead th {
+    background-color: #000000; /* Gives a background color to the table header */
+    position: sticky;
+    top: 0; /* Makes the header sticky */
+}
+
+/* Additional styles for zebra striping rows (optional) */
+tbody tr:nth-child(odd) {
+    background-color: #000000;
+}
+
+tbody tr:hover {
+    background-color: #424141; /* Adds a hover effect for rows */
+}
+
+p {
+    color: white; /* Set text color to white for all paragraphs */
+}
+
+.left-column, .right-column {
+    width: 48%; /* Adjust the width as needed */
+}
+
+.left-column {
+    margin-right: 2%; /* Add a little space between the columns */
+}
+
+img.first-plot {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 15px; /* Adjust the value as needed */
+}
+
+img.second-plot {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 15px; /* Adjust the value as needed */
+}
